@@ -45,6 +45,7 @@ export type Project = {
     copy?: string;
     hidden?: boolean;
     visual: ProjectVisualVariant;
+    introImages?: { src: string; alt: string; width: number; height: number }[];
     image?: { src: string; alt: string; width: number; height: number };
     supportingImages?: Array<{ src: string; alt: string; width: number; height: number }>;
   }>;
@@ -109,10 +110,10 @@ export const projects: Project[] = [
     processImage: "/images/projects/trackpoint/customer-segments-transparent.png",
     outcomeTitle: "Challenge",
     solutionImage: {
-      src: "/images/projects/trackpoint/solution/solution-device-composition.png",
-      alt: "TrackPoint desktop item details and mobile dispensing interfaces",
-      width: 1672,
-      height: 941,
+      src: "/images/projects/trackpoint/solution/main-user-flow.svg",
+      alt: "TrackPoint main user flow showing entry from inventory or patient details into a shared dispense journey for one or multiple patients",
+      width: 1850,
+      height: 910,
     },
     personas: [
       {
@@ -139,31 +140,45 @@ export const projects: Project[] = [
       outcome:
         "The challenge was designing a simple, consistent experience amid complexity inside and outside the organization. Internally, we had to navigate fragmented data and a complex technology stack without compromising usability. Externally, differences in facility environments, supply organization, and daily routines required a solution flexible enough to support varied workflows.",
       solution:
-        "We expanded beyond the screen to connect digital workflows with the physical work of managing supplies across care locations. By grounding the experience in how users understand locations, units of measure, and patient information, we designed a system that fits how they organize and carry out their daily work.",
+        "Start from the shelf or from the patient. Dispensing to one or many patients runs through the same shared flow, and checkout hands back to Medline.com.",
     },
     gallery: [
       {
-        label: "Customer Semantic Model: Product and Location",
-        copy: "We combined in-depth customer interviews and ride-alongs with broader service research to understand how inventory work fits into everyday care. We examined physical spaces, staff responsibilities, supply movement, and the operational challenges surrounding ordering, storage, and patient use.\n\nThe research revealed that product terminology was relatively consistent, while location names and storage practices varied across facilities. Supplies could live in central rooms, utility closets, carts, or patient-specific drawers. Finding and moving them often depended on staff knowledge, informal communication, and manual records.\n\nThese insights informed a customer semantic model connecting products to the places and tasks people already understood. Flexible location hierarchies and familiar terminology help represent each facility’s organization, while product transfers and patient usage connect inventory activity across those spaces. The aim was to make TrackPoint fit the way care teams work in the physical world.",
+        label: "Customer Semantic Model: from Cart to Campus",
+        copy: "Interviews and ride-alongs showed that healthcare teams organize supplies differently across rooms, floors, carts, and patient spaces. Product names were fairly consistent, but location terms and storage routines varied, often leaving staff to rely on memory and informal notes.\n\nWe created a shared customer semantic model connecting products, locations, patient use, and transfers. Flexible location hierarchies let each facility reflect its own layout while keeping inventory tasks consistent—from a single cart to a multi-building campus.",
         visual: "path",
+        introImages: [
+          {
+            src: "/images/projects/trackpoint/solution/trackpoint-cart-to-room.svg",
+            alt: "Vector illustrations labeled Mobile Cart, Closet, Shelf, and Room",
+            width: 1800,
+            height: 460,
+          },
+          {
+            src: "/images/projects/trackpoint/solution/trackpoint-unit-to-campus.svg",
+            alt: "Vector illustrations labeled Storage Unit, Floor, Building, and Hub and Spoke University Campus",
+            width: 1800,
+            height: 460,
+          },
+        ],
         image: {
-          src: "/images/projects/trackpoint/solution/location-hierarchy.png",
-          alt: "TrackPoint location editing with a location hierarchy preview",
+          src: "/images/projects/trackpoint/solution/prototype-expanded-locations.png",
+          alt: "TrackPoint inventory screen with an expanded location hierarchy",
           width: 2560,
           height: 1664,
         },
         supportingImages: [
           {
-            src: "/images/projects/trackpoint/solution/patient-recurring-services.png",
-            alt: "TrackPoint patient details and recurring services",
+            src: "/images/projects/trackpoint/solution/prototype-inventory-landing.png",
+            alt: "TrackPoint inventory landing screen with facility location cards",
             width: 2560,
-            height: 2216,
+            height: 1664,
           },
           {
-            src: "/images/projects/trackpoint/solution/product-location-transfer.png",
-            alt: "TrackPoint product transfer with destination locations and quantities",
-            width: 2562,
-            height: 2366,
+            src: "/images/projects/trackpoint/solution/location-hierarchy.png",
+            alt: "TrackPoint location editing with a location hierarchy preview",
+            width: 2560,
+            height: 1664,
           },
         ],
       },

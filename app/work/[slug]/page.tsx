@@ -154,11 +154,13 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
               title: project.processTitle ?? "Process",
               copy: project.caseStudy.process,
             },
-            {
-              key: "outcome",
-              title: project.outcomeTitle ?? "Outcome",
-              copy: project.caseStudy.outcome,
-            },
+            ...(isTrackpoint
+              ? []
+              : [{
+                  key: "outcome",
+                  title: project.outcomeTitle ?? "Outcome",
+                  copy: project.caseStudy.outcome,
+                }]),
             ...(project.caseStudy.solution
               ? [
                   {
@@ -202,6 +204,9 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
                   <h2 id={`${project.slug}-${key}`} className="text-h2">
                     {title}
                   </h2>
+                ) : null}
+                {key === "solution" && isTrackpoint ? (
+                  <h3 className="mb-4 text-h3 text-text">Many entry points, one flow.</h3>
                 ) : null}
                 {copy ? <p className={`${project.details ? "" : "mt-6"} max-w-text-measure text-body leading-relaxed text-text-muted lg:text-[1.125rem]`}>
                   {copy}
@@ -317,15 +322,15 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
             </section>
           ))}
           {project.solutionImage ? (
-            <figure>
+            <figure className={isTrackpoint ? "mx-auto w-[94%] md:w-[94%] lg:w-[90%]" : undefined}>
               <ScrollReveal direction="up">
                 <Image
                   src={project.solutionImage.src}
                   alt={project.solutionImage.alt}
                   width={project.solutionImage.width}
                   height={project.solutionImage.height}
-                  sizes="(max-width: 1024px) 100vw, 90vw"
-                  className={`h-auto w-full ${isTrackpoint ? "rounded-xl" : ""}`}
+                  sizes={isTrackpoint ? "(max-width: 767px) 100vw, (max-width: 1024px) 94vw, 90vw" : "(max-width: 1024px) 100vw, 90vw"}
+                  className="h-auto w-full"
                 />
               </ScrollReveal>
             </figure>
@@ -361,6 +366,16 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
                   </div>
                   </div>
                 </div>
+                {visual.introImages?.map((introImage) => (
+                  <ScrollReveal key={introImage.src} direction="up" className="mx-auto w-full max-w-[970px] md:col-span-2">
+                    <Image
+                      {...introImage}
+                      alt={introImage.alt}
+                      sizes="(max-width: 767px) 100vw, 90vw"
+                      className="h-auto w-full"
+                    />
+                  </ScrollReveal>
+                ))}
                 <ScrollReveal
                   direction="up"
                   className={isTrackpoint ? "mx-auto w-full max-w-[970px] md:col-span-2" : index % 2 === 1 ? "md:col-start-1 md:row-start-1" : ""}
@@ -372,10 +387,12 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
                   ) : <ProjectVisual variant={visual.visual} />}
                 </ScrollReveal>
                 {visual.supportingImages ? (
-                  <div className="grid grid-cols-2 items-start gap-4 md:col-span-2 md:gap-12 lg:gap-20">
+                  <div className="mx-auto grid w-full max-w-[1200px] grid-cols-2 items-start gap-3 md:col-span-2 md:gap-4 lg:gap-6">
                     {visual.supportingImages.map((img) => (
                       <a key={img.src} href={img.src} target="_blank" rel="noreferrer" aria-label={`Open full-size image: ${img.alt}`}>
-                        <Image {...img} alt={img.alt} sizes="45vw" className={`w-full ${isTrackpoint ? "aspect-[4/3] h-auto rounded-xl object-cover object-top" : "h-auto"}`} />
+                        <div className="aspect-[3/2] w-full overflow-hidden rounded-xl bg-[#f0f4fa]">
+                          <Image {...img} alt={img.alt} sizes="(max-width: 767px) 48vw, 576px" className="h-full w-full object-contain" />
+                        </div>
                       </a>
                     ))}
                   </div>
