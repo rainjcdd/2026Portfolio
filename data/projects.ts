@@ -1,5 +1,15 @@
 export type ProjectVisualVariant = "grid" | "system" | "orbit" | "path" | "video" | "archive";
 
+export type UnitFlowCard = {
+  tag: string;
+  tone: "blue" | "orange";
+  value: string;
+  label: string;
+  caption: string;
+  /** Leave unset to show a placeholder tile. */
+  illustration?: { src: string; alt: string; width: number; height: number };
+};
+
 export type Project = {
   detailLayout?: "alternating";
   title: string;
@@ -48,6 +58,14 @@ export type Project = {
     introImages?: { src: string; alt: string; width: number; height: number }[];
     image?: { src: string; alt: string; width: number; height: number };
     supportingImages?: Array<{ src: string; alt: string; width: number; height: number }>;
+    /** Number of empty mockup tiles to show in a two-column row after the supporting images. */
+    placeholderMockups?: number;
+    /** Images for the two-column mockup row; any remaining placeholder slots stay empty. */
+    mockupImages?: Array<{ src: string; alt: string; width: number; height: number }>;
+    /** Row of cards with arrows between them, shown right below the section copy. */
+    unitFlow?: UnitFlowCard[];
+    /** Wide graphic shown right below the unit flow cards. */
+    unitFlowFigure?: { src: string; alt: string; width: number; height: number };
   }>;
   featured?: boolean;
   tag?: string;
@@ -181,14 +199,40 @@ export const projects: Project[] = [
             height: 1664,
           },
         ],
+        placeholderMockups: 2,
+        mockupImages: [
+          {
+            src: "/images/projects/trackpoint/solution/add-location-step-5.png",
+            alt: "TrackPoint Add Location dialog with Room 1 placed directly under the nursing home in the location hierarchy",
+            width: 2560,
+            height: 1664,
+          },
+          {
+            src: "/images/projects/trackpoint/solution/add-location-step-6.png",
+            alt: "TrackPoint Add Location dialog with Room 1 nested under the 3rd Floor sub-location in the hierarchy preview",
+            width: 2560,
+            height: 1664,
+          },
+        ],
       },
       {
         label: "Unit of Measure: Add, Track & Dispense",
-        copy: "The same product can be ordered, stored, and dispensed in different units. A nurse might order gloves by the case, stock them by the box, and record individual gloves when dispensing. Each unit reflects a different task, so a single unit of measure cannot represent the entire workflow.\n\nThe challenge extended beyond the interface. We had to account for how product, packaging, and quantity data were stored in the underlying system, and how those records related to the units customers used in practice. Ordering, tracking, and dispensing needed explicit relationships and reliable conversion rules so that a change in one unit could be reconciled with the others.\n\nOur design separates these settings and makes the relevant unit visible at each step. Staff can work in the terms that make sense for their task, while the system maintains the relationships needed to keep inventory and usage records aligned. The goal was to accommodate operational complexity without making users translate between the data model and their daily work.",
+        unitFlow: [
+          { tag: "Tracked", tone: "blue", value: "1 case", label: "Ordered", caption: "How it's bought", illustration: { src: "/images/projects/trackpoint/solution/uom-1-case.svg", alt: "A single cardboard shipping case", width: 282, height: 211 } },
+          { tag: "Lost", tone: "orange", value: "10 boxes", label: "Stocked", caption: "How it sits on the shelf", illustration: { src: "/images/projects/trackpoint/solution/uom-10-boxes.svg", alt: "Ten product boxes stacked in a pyramid on a shelf", width: 377, height: 211 } },
+          { tag: "Lost", tone: "orange", value: "2 boxes", label: "Dispensed", caption: "How it reaches the patient", illustration: { src: "/images/projects/trackpoint/solution/uom-2-boxes.svg", alt: "Two product boxes stacked", width: 180, height: 199 } },
+        ],
+        unitFlowFigure: {
+          src: "/images/projects/trackpoint/solution/uom-placement-barcodes.svg",
+          alt: "One case recorded at parent level with barcode TP-1034659 is placed as two sets of 5 boxes, in Room A, Shelf A, Bin 2 and Bin 3, each with its own placement barcode. Now we know where each box is, whether it was used, and by whom.",
+          width: 1739,
+          height: 410,
+        },
+        copy: "The same product can be ordered, stored, and dispensed in different units. A nurse might order gloves by the case, stock them by the box, and dispense them one at a time, so no single unit fits the whole workflow.\n\nThe challenge went beyond the interface. Ordering, tracking, and dispensing needed explicit relationships and reliable conversion rules in the underlying data.\n\nOur design makes the relevant unit visible at each step. Staff work in terms that fit their task, while the system keeps inventory and usage records aligned.",
         visual: "grid",
         image: {
-          src: "/images/projects/trackpoint/solution/dispense-service-units.png",
-          alt: "TrackPoint service dispensing with quantities measured by each or week",
+          src: "/images/projects/trackpoint/solution/add-new-item-search.png",
+          alt: "TrackPoint Add New Item dialog searching the Medline catalog for medium blue latex-free gloves, with matching items tagged by formulary status, stock, and usual purchase",
           width: 2560,
           height: 1664,
         },
