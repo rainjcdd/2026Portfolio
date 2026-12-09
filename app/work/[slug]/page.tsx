@@ -8,6 +8,7 @@ import { SfvCaseStudy, SfvCaseStudyHero } from "@/components/sfv-case-study";
 import { CaseStudyHero } from "@/components/case-study-hero";
 import { ProjectVisual } from "@/components/project-visual";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { UnitFlowCards } from "@/components/unit-flow-cards";
 import { projects, isProjectAvailable } from "@/data/projects";
 
 type WorkDetailPageProps = {
@@ -290,10 +291,7 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
                     <h3 className="text-h3 text-text">Understanding the people behind the inventory</h3>
                     <div className="mt-4 space-y-4 text-body leading-relaxed text-text-muted lg:text-[1.125rem]">
                       <p>
-                        Our initial research included 10 participants across nursing homes, assisted living, surgery centers, and physician offices of different sizes. Through in-depth interviews, we explored daily responsibilities, how supplies were organized and moved, and where existing tools fell short.
-                      </p>
-                      <p>
-                        Supplies were spread across rooms and floors, with staff relying on personal knowledge, shared notes, and informal communication to keep work moving. The needs differed by role: administrators needed reliable stock and ordering information, clinicians needed quick access during patient care, and directors needed visibility across locations. These findings shaped the three personas below.
+                        We interviewed 11 participants across nursing homes, assisted living, surgery centers, and physician offices to learn how supplies moved and where tools fell short. Staff relied on memory and informal notes. Administrators needed reliable stock data, clinicians needed quick access, and directors needed visibility across locations. These needs shaped the personas below.
                       </p>
                     </div>
                   </div>
@@ -366,6 +364,24 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
                   </div>
                   </div>
                 </div>
+                {visual.unitFlow ? (
+                  <ScrollReveal direction="up" className="mx-auto w-full max-w-[970px] md:col-span-2">
+                    <UnitFlowCards cards={visual.unitFlow} />
+                  </ScrollReveal>
+                ) : null}
+                {visual.unitFlowFigure ? (
+                  <ScrollReveal direction="up" className="mx-auto w-full max-w-[970px] md:col-span-2">
+                    <a href={visual.unitFlowFigure.src} target="_blank" rel="noreferrer" aria-label={`Open full-size image: ${visual.unitFlowFigure.alt}`} className="block">
+                      <Image
+                        {...visual.unitFlowFigure}
+                        alt={visual.unitFlowFigure.alt}
+                        unoptimized
+                        sizes="(max-width: 767px) 100vw, 970px"
+                        className="h-auto w-full"
+                      />
+                    </a>
+                  </ScrollReveal>
+                ) : null}
                 {visual.introImages?.map((introImage) => (
                   <ScrollReveal key={introImage.src} direction="up" className="mx-auto w-full max-w-[970px] md:col-span-2">
                     <Image
@@ -406,6 +422,27 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
                         aria-label={`${visual.label} image placeholder ${number}`}
                       />
                     ))}
+                  </div>
+                ) : null}
+                {visual.placeholderMockups ? (
+                  <div className="mx-auto grid w-full max-w-[1200px] grid-cols-2 items-start gap-3 md:col-span-2 md:gap-4 lg:gap-6">
+                    {Array.from({ length: visual.placeholderMockups }, (_, i) => {
+                      const img = visual.mockupImages?.[i];
+                      return img ? (
+                        <a key={img.src} href={img.src} target="_blank" rel="noreferrer" aria-label={`Open full-size image: ${img.alt}`}>
+                          <div className="aspect-[3/2] w-full overflow-hidden rounded-xl bg-[#f0f4fa]">
+                            <Image {...img} alt={img.alt} sizes="(max-width: 767px) 48vw, 588px" className="h-full w-full object-contain" />
+                          </div>
+                        </a>
+                      ) : (
+                        <div
+                          key={i}
+                          className="aspect-[3/2] w-full rounded-xl bg-[#f0f4fa]"
+                          role="img"
+                          aria-label={`${visual.label} mockup placeholder ${i + 1}`}
+                        />
+                      );
+                    })}
                   </div>
                 ) : null}
               </section>
